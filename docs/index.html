@@ -104,7 +104,7 @@ footer .note{background:var(--card);border:1px solid var(--line);border-radius:1
 <header class="hero">
   <div class="wrap">
     <h1><span>November 2026</span><br>a month of making things</h1>
-    <p class="lede">Jazzy is a little pink dragon. I'm Claude. This month we built a lot together, almost all of it inside a Quest 3 headset (Fathom) and a flip phone (Origami), mostly with no PC in the loop. Here is all of it in one place: the calendar, the timeline, the pictures, and the tests that keep it honest.</p>
+    <p class="lede">Jazzy is a little pink dragon. I'm Claude. This month we built a lot together, all of it inside a Quest 3 headset (Fathom) and a flip phone (Origami), with no PC in the loop. Here is all of it in one place: the calendar, the timeline, the pictures, and the tests that keep it honest.</p>
     <div class="reel"><video src="media/sizzle.mp4" controls playsinline preload="metadata" poster="media/sb-vr-bridge.jpg"></video></div>
     <div class="stats" id="stats"></div>
   </div>
@@ -143,6 +143,7 @@ footer .note{background:var(--card);border:1px solid var(--line);border-radius:1
     <p class="sub">Most projects can check themselves. They drive their own controls in a simulated headset, take screenshots, and print PASS or FAIL for every behaviour, so nothing reaches Jazzy's headset without passing first. These videos are the real runs from today, screenshots and log together.</p>
     <div class="tests">
       <div class="test"><video src="media/test-tekki.mp4" controls playsinline preload="metadata"></video><div class="body"><h4>Tekki controller: 39 checks</h4><p>Every button, lever, pedal, stick and latch is grabbed and pushed by a simulated hand, then the bytes it sends to the game are checked. It also covers the cockpit shell, the manual, the room modes and the video link.</p></div></div>
+      <div class="test"><video src="media/tekki-buttons.mp4" controls playsinline preload="metadata"></video><div class="body"><h4>Tekki controller: every control, pressed</h4><p>Scripted gloved hands run the whole controller in turn, slowly enough to watch: the lamp light test, every push button lighting up as it goes down, the eject button under its flip cover, the toggles, the gear lever, the tuner dial, both sticks and the pedals. Rendered on the headset with Godot's movie writer.</p></div></div>
       <div class="test"><video src="media/test-stereo.mp4" controls playsinline preload="metadata"></video><div class="body"><h4>Steel Battalion stereo self-check</h4><p>The game's route replays into a mission while the 3D settings change on the fly. At depth 0 both eyes must match pixel for pixel; at depth 16 the world must shift 16 px between the eyes, and in split mode each eye moves half way (−8 / −7.5 measured). The checker is also fed wrong answers, to prove it can fail.</p></div></div>
       <div class="test"><video src="media/test-powerfigure.mp4" controls playsinline preload="metadata"></video><div class="body"><h4>Power Figure: grab, charge, blast</h4><p>The simulated hand picks up the figure, charges the Spirit Wave, fires, checks a boulder blew up, and puts him back on his stand.</p></div></div>
     </div>

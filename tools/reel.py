@@ -7,7 +7,7 @@ adds a caption, joins them with title cards and test-reel clips, and lays an
 original synth track (tools/music.py) under it. --sheet: only render a
 start/middle/end contact sheet of every segment (privacy check before use).
 """
-import os, subprocess, sys
+import json, os, subprocess, sys
 
 VS = "/storage/emulated/0/Oculus/VideoShots/"
 FONT = "/data/data/com.termux/files/usr/share/fonts/TTF/DejaVuSans-Bold.ttf"
@@ -15,12 +15,16 @@ W, H, FPS = 1280, 720, 30
 HERE = os.path.dirname(os.path.abspath(__file__))
 MEDIA = os.path.join(HERE, "../docs/media")
 
-# (source, start s, duration s, caption)
+# (source, start s, duration s, caption[, "low"]): "low" = take the bottom 16:9 band of a
+# square recording (the controller) instead of the centre. Sources without a package
+# name are com.example.* apps.
 SEG = [
     ("tekkicontroller-20261122-231050", 300, 4.0, "Steel Battalion, recompiled to run on a Quest 3"),
     ("tekkicontroller-20261123-220602", 150, 3.5, "a working VR copy of its 40-button controller"),
     ("tekkicontroller-20261121-093239", 598, 3.5, "every lamp, lever and pedal"),
     ("tekkicontroller-20261123-220602", 28, 3.0, ""),
+    ("tekkicontroller-20261123-220602", 102.9, 2.2, "flip the ignition switch...", "low"),
+    ("tekkicontroller-20261123-220602", 114.6, 2.6, "...and the controller runs its light test", "low"),
     ("signal9-20261122-164712", 58, 4.0, "Signal 9: Jazzy's story, first scene"),
     ("signal9-20261122-164712", 140, 3.0, ""),
     ("stillwater-20261202-003500", 147, 3.0, "Still Water: ripples round little dragon toes"),
@@ -29,9 +33,14 @@ SEG = [
     ("stillwater-20261202-003500", 2262, 3.0, ""),
     ("fathomreef-20261117-021115", 520, 3.5, "Fathom Reef: built live, from inside the headset"),
     ("fathomreef-20261117-021115", 600, 3.0, ""),
-    ("dragonmech-20261114-125636", 2, 3.5, "Dragon Mech: climb in, link up"),
-    ("dragonmech-20261114-125636", 182, 3.0, ""),
+    ("com.oculus.vrshell-20261126-161421", 11.6, 3.5, "Tidepool: an app launcher full of reef fish"),
+    ("com.oculus.vrshell-20261126-161421", 28.6, 3.5, "...that swims in passthrough too"),
+    ("dragonmech-20261114-125636", 12, 3.5, "Dragon Mech: climb the ladder..."),
+    ("dragonmech-20261114-125636", 20.5, 2.5, "...into the cockpit..."),
+    ("dragonmech-20261114-125636", 51, 3.5, "...link up and blast"),
 ]
+
+NSB = 6  # the Steel Battalion / Tekki segments that open the reel
 
 
 def run(*a):
@@ -49,11 +58,20 @@ def cap_filter(text):
             "bordercolor=0x2a0a3a:x=(w-text_w)/2:y=h-72" % (FONT, esc(text)))
 
 
-def segment(i, src, ss, dur, cap, work):
-    f = VS + "com.example.%s-0.mp4" % src
+def src_path(src):
+    return VS + ("" if src.startswith("com.") else "com.example.") + src + "-0.mp4"
+
+
+def crop(band):
+    # square 1024 recordings: centre 16:9 band (or the bottom one); 1920x1080 ones: as is
+    c = "crop='min(iw,ih*16/9)':'min(ih,iw*9/16)'"
+    return c + (":0:'ih-oh'" if band == "low" else "")
+
+
+def segment(i, src, ss, dur, cap, work, band=""):
+    f = src_path(src)
     out = os.path.join(work, "seg%02d.mp4" % i)
-    # square 1024 recordings: centre 16:9 band; 1920x1080 ones: as is
-    vf = ("crop='min(iw,ih*16/9)':'min(ih,iw*9/16)',scale=%d:%d,fps=%d,setsar=1"
+    vf = (crop(band) + ",scale=%d:%d,fps=%d,setsar=1"
           ",fade=in:st=0:d=0.25,fade=out:st=%.2f:d=0.25" % (W, H, FPS, dur - 0.25)) + cap_filter(cap)
     run("ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-i", f, "-t", str(dur), "-an",
         "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", out)
@@ -77,11 +95,11 @@ def card(name, lines, dur, work, sub=""):
     return out
 
 
-def norm(name, src, dur, work, start=0):
-    """an existing clip (test reel) conformed to the reel's format"""
+def norm(name, src, dur, work, start=0, speed=1.0, cap=""):
+    """an existing clip (test reel) conformed to the reel's format; speed > 1 = faster"""
     out = os.path.join(work, name + ".mp4")
-    vf = ("scale=%d:%d:force_original_aspect_ratio=decrease,pad=%d:%d:(ow-iw)/2:(oh-ih)/2:0x12081f,"
-          "fps=%d,setsar=1,fade=in:st=0:d=0.25,fade=out:st=%.2f:d=0.25" % (W, H, W, H, FPS, dur - 0.25))
+    vf = ("setpts=PTS/%g,scale" % speed + "=%d:%d:force_original_aspect_ratio=decrease,pad=%d:%d:(ow-iw)/2:(oh-ih)/2:0x12081f,"
+          "fps=%d,setsar=1,fade=in:st=0:d=0.25,fade=out:st=%.2f:d=0.25" % (W, H, W, H, FPS, dur - 0.25)) + cap_filter(cap)
     run("ffmpeg", "-v", "error", "-y", "-ss", str(start), "-i", src, "-t", str(dur), "-an", "-vf", vf,
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", out)
     return out
@@ -90,11 +108,11 @@ def norm(name, src, dur, work, start=0):
 def sheet(work):
     from PIL import Image, ImageDraw
     tiles = []
-    for i, (src, ss, dur, cap) in enumerate(SEG):
+    for i, (src, ss, dur, cap, *band) in enumerate(SEG):
         for t in (ss + 0.1, ss + dur / 2, ss + dur - 0.1):
             p = os.path.join(work, "chk%02d_%.1f.jpg" % (i, t))
-            run("ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", VS + "com.example.%s-0.mp4" % src,
-                "-frames:v", "1", "-vf", "crop='min(iw,ih*16/9)':'min(ih,iw*9/16)',scale=320:180", p)
+            run("ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", src_path(src),
+                "-frames:v", "1", "-vf", crop(band[0] if band else "") + ",scale=320:180", p)
             tiles.append((i, p))
     o = Image.new("RGB", (960, 190 * len(SEG)), "black")
     d = ImageDraw.Draw(o)
@@ -113,16 +131,20 @@ def main():
         return
     parts = [card("c0", ["November 2026", "a month of making things"], 3.5, work,
                   "Jazzy the pink dragon + Claude, on a Quest 3 and a flip phone")]
-    parts += [segment(i, *s, work) for i, s in enumerate(SEG[:4])]
+    parts += [segment(i, *s[:4], work, *s[4:]) for i, s in enumerate(SEG[:NSB])]
+    if os.path.exists(os.path.join(MEDIA, "tekki-buttons.mp4")):
+        parts.append(norm("bt", os.path.join(MEDIA, "tekki-buttons.mp4"), 6.0, work, start=4.5, speed=2.0,
+                          cap="every button, pressed for real"))
     parts += [card("c1", ["...and it tests itself"], 2.0, work)]
     for name, f, d in (("t1", "test-tekki.mp4", 5.0), ("t2", "test-stereo.mp4", 4.0)):
         if os.path.exists(os.path.join(MEDIA, f)):
             parts.append(norm(name, os.path.join(MEDIA, f), d, work))
-    parts += [segment(i + 4, *s, work) for i, s in enumerate(SEG[4:])]
+    parts += [segment(i + NSB, *s[:4], work, *s[4:]) for i, s in enumerate(SEG[NSB:])]
     if os.path.exists(os.path.join(MEDIA, "stills-montage.mp4")):
         parts.append(norm("st", os.path.join(MEDIA, "stills-montage.mp4"), 8.0, work))
-    parts += [card("c9", ["25 projects", "1,000+ commits", "33 days"], 3.5, work,
-                   "made with love on Fathom, Origami and Brian's Rig")]
+    nproj = sum(1 for p in json.load(open(os.path.join(MEDIA, "../data/projects.json"))) if p.get("name"))
+    parts += [card("c9", ["%d projects" % nproj, "1,000+ commits", "33 days"], 3.5, work,
+                   "made with love on Fathom and Origami")]
     lst = os.path.join(work, "list.txt")
     open(lst, "w").write("".join("file '%s'\n" % p for p in parts))
     silent = os.path.join(work, "silent.mp4")
