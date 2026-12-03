@@ -20,7 +20,7 @@
   "blurb": "\"An infinite expanse of calm water that ripples around my lil dragon toes.\" Then: flap your arms to fly, glide over the sea, and keep going into the sun and out to the stars.",
   "img": ["stillwater-toes.jpg", "stillwater-sun.jpg", "stillwater-cosmos.jpg"], "tags": ["Godot", "VR", "shaders"]},
  {"name": "Fathom Reef", "repos": ["fathom-reef"], "when": "Nov 17 – Dec 1",
-  "blurb": "An underwater reef with cute flocking fish, built to show an AI-skeptic coworker what we can do. Its live link lets Claude add new things to the running app from inside the headset — including a robot gym where little walkers learn to stand up.",
+  "blurb": "An underwater reef with cute flocking fish. Its live link lets Claude add new things to the running app from inside the headset — including a robot gym where little walkers learn to stand up.",
   "img": ["reef-1.jpg", "reef-2.jpg"], "link": "https://drakfyre.github.io/fathom-reef/", "tags": ["Godot", "VR", "live coding"]},
  {"name": "Dragon Mech", "repos": ["mechdragon"], "when": "Nov 14",
   "blurb": "Jazzy as a dragon pilot with a full IK body: climb the ladder, slide into the cockpit, grab both grips, and the giant mech mirrors your arms.",
