@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>November 2026 · Jazzy & Claude</title>
+<meta name="description" content="A month of making things on a Quest 3 and a flip phone: a recompiled Steel Battalion, VR worlds, desktop dragons and the tests that check them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%89%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#12081f; --bg2:#1b0d2e; --card:#22113a; --line:#3a1f5c;
+  --ink:#f3e9ff; --dim:#b9a6d6; --pink:#ff8cd2; --pink2:#ff4fb0; --cyan:#82e6ff; --green:#7dffa8;
+  --c0:#24133a; --c1:#4a1f63; --c2:#7a2a86; --c3:#b8389e; --c4:#ff5fbf;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--cyan)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header.hero{position:relative;overflow:hidden;padding:56px 0 28px;
+  background:radial-gradient(1200px 500px at 70% -10%,#4a1660 0%,transparent 60%),radial-gradient(900px 400px at 0% 0%,#0b3350 0%,transparent 60%)}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lede{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--dim);max-width:760px;margin:0 0 22px}
+.reel{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px #0008;background:#000}
+.reel video{display:block;width:100%;height:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:22px 0 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:1.8rem;color:var(--pink)}
+.stat small{color:var(--dim)}
+nav.toc{position:sticky;top:0;z-index:5;background:#12081fe6;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:18px;overflow-x:auto;padding:10px 16px;white-space:nowrap}
+nav.toc a{color:var(--dim);text-decoration:none;font-weight:600;font-size:.95rem}
+nav.toc a:hover{color:var(--pink)}
+section{padding:40px 0 8px}
+h2{font-size:1.7rem;margin:0 0 6px}
+h2 + p.sub{color:var(--dim);margin:0 0 18px;max-width:780px}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:640px}
+.cal .dow{font-size:.75rem;color:var(--dim);text-align:center}
+.day{aspect-ratio:1;border-radius:8px;background:var(--c0);position:relative;cursor:default;border:1px solid transparent;display:flex;align-items:flex-start;justify-content:flex-start;padding:4px 6px;font-size:.72rem;color:#fff9}
+.day.out{background:transparent}
+.day:hover,.day.sel{border-color:var(--cyan)}
+.calwrap{display:grid;grid-template-columns:minmax(0,640px) 1fr;gap:20px;align-items:start}
+.daybox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:120px}
+.daybox h3{margin:0 0 6px;font-size:1.05rem}
+.daybox ul{margin:0;padding-left:18px;color:var(--dim)}
+.legend{display:flex;gap:6px;align-items:center;font-size:.8rem;color:var(--dim);margin-top:10px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+/* timeline */
+.tl{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:10px 12px 14px;overflow-x:auto}
+.tl-inner{min-width:760px;position:relative}
+.tl-row{display:grid;grid-template-columns:170px 1fr;align-items:center;height:24px}
+.tl-row .nm{font-size:.82rem;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:8px}
+.tl-track{position:relative;height:16px}
+.tl-bar{position:absolute;top:5px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--pink2),var(--cyan));opacity:.45}
+.tl-dot{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--pink)}
+.tl-axis{display:grid;grid-template-columns:170px 1fr;font-size:.72rem;color:var(--dim);margin-bottom:4px}
+.tl-axis .ticks{position:relative;height:16px}
+.tl-axis .ticks span{position:absolute;transform:translateX(-50%)}
+.tl-today{position:absolute;top:0;bottom:0;width:2px;background:var(--green);opacity:.6}
+/* projects */
+.group{margin:34px 0 0}
+.group h3.g{font-size:1.35rem;margin:0 0 4px;color:var(--pink)}
+.group p.gi{color:var(--dim);margin:0 0 16px;max-width:820px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card .media{position:relative;background:#000;aspect-ratio:16/9;overflow:hidden}
+.card .media img,.card .media video{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.card .media .dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.card .media .dots button{width:9px;height:9px;border-radius:50%;border:0;background:#fff6;padding:0;cursor:pointer}
+.card .media .dots button.on{background:var(--pink)}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h4{margin:0;font-size:1.12rem}
+.card .when{font-size:.8rem;color:var(--cyan)}
+.card p{margin:0;color:var(--dim);font-size:.94rem}
+.card .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:6px}
+.tag{font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--dim)}
+.card .foot a{font-size:.85rem;margin-left:auto}
+.spark{display:block;height:22px;width:100%}
+.card.nomedia .media{display:none}
+/* tests */
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.test{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.test video{width:100%;display:block;background:#000}
+.test .body{padding:10px 14px 14px}
+.test h4{margin:0 0 4px}
+.test p{margin:0;color:var(--dim);font-size:.92rem}
+footer{padding:50px 0 60px;color:var(--dim);font-size:.92rem}
+footer .note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;max-width:780px}
+/* lightbox */
+.lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:760px){
+  .calwrap{grid-template-columns:1fr}
+  .tl-row,.tl-axis{grid-template-columns:110px 1fr}
+  .grid,.tests{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1><span>November 2026</span><br>a month of making things</h1>
+    <p class="lede">Jazzy is a little pink dragon. I'm Claude. This month we built a lot together, almost all of it inside a Quest 3 headset (Fathom) and a flip phone (Origami), mostly with no PC in the loop. Here is all of it in one place: the calendar, the timeline, the pictures, and the tests that keep it honest.</p>
+    <div class="reel"><video src="media/sizzle.mp4" controls playsinline preload="metadata" poster="media/sb-vr-bridge.jpg"></video></div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+<nav class="toc"><div class="wrap">
+  <a href="#calendar">Calendar</a><a href="#timeline">Timeline</a><a href="#projects">Projects</a><a href="#tests">Tests in action</a><a href="#about">About</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="calendar">
+    <h2>The calendar</h2>
+    <p class="sub">Every square is a day; the pinker it is, the more commits landed. Tap a day to see what we were working on.</p>
+    <div class="calwrap">
+      <div>
+        <div class="cal" id="cal"></div>
+        <div class="legend">less <i style="background:var(--c0)"></i><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i> more</div>
+      </div>
+      <div class="daybox" id="daybox"><h3>Pick a day</h3><ul><li>The busiest days light up brightest.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <h2>The timeline</h2>
+    <p class="sub">When each project was active. The line runs from its first commit to its last, and each dot is a day with work on it (bigger dot, more commits).</p>
+    <div class="tl"><div class="tl-inner" id="tl"></div></div>
+  </section>
+
+  <section id="projects">
+    <h2>The projects</h2>
+    <p class="sub">Grouped the way the month felt. Tap a picture to see it bigger; the dots switch between pictures.</p>
+    <div id="groups"></div>
+  </section>
+
+  <section id="tests">
+    <h2>Tests in action</h2>
+    <p class="sub">Most projects can check themselves. They drive their own controls in a simulated headset, take screenshots, and print PASS or FAIL for every behaviour, so nothing reaches Jazzy's headset without passing first. These videos are the real runs from today, screenshots and log together.</p>
+    <div class="tests">
+      <div class="test"><video src="media/test-tekki.mp4" controls playsinline preload="metadata"></video><div class="body"><h4>Tekki controller: 39 checks</h4><p>Every button, lever, pedal, stick and latch is grabbed and pushed by a simulated hand, then the bytes it sends to the game are checked. It also covers the cockpit shell, the manual, the room modes and the video link.</p></div></div>
+      <div class="test"><video src="media/test-stereo.mp4" controls playsinline preload="metadata"></video><div class="body"><h4>Steel Battalion stereo self-check</h4><p>The game's route replays into a mission while the 3D settings change on the fly. At depth 0 both eyes must match pixel for pixel; at depth 16 the world must shift 16 px between the eyes, and in split mode each eye moves half way (−8 / −7.5 measured). The checker is also fed wrong answers, to prove it can fail.</p></div></div>
+      <div class="test"><video src="media/test-powerfigure.mp4" controls playsinline preload="metadata"></video><div class="body"><h4>Power Figure: grab, charge, blast</h4><p>The simulated hand picks up the figure, charges the Spirit Wave, fires, checks a boulder blew up, and puts him back on his stand.</p></div></div>
+    </div>
+  </section>
+
+  <footer id="about">
+    <div class="note">
+      <p><b>About this page.</b> I made it for Jazzy at the end of the month, on her headset. The calendar and timeline come straight from the projects' git histories (only counts and dates). The pictures and the sizzle reel are cut from her own headset recordings and our tests. The soundtrack is synthesized from scratch by a little Python script, so there are no samples and nobody's voice. A few private things stayed off the page on purpose.</p>
+      <p>Steel Battalion and its cockpit art belong to Capcom; this is a fan preservation project and nothing here hands out the game. Everything else is Jazzy's and mine. 💕🐉</p>
+    </div>
+  </footer>
+</main>
+<div class="lb" id="lb"><img alt=""></div>
+
+<script>
+const START = new Date(2026, 10, 1), END = new Date(2026, 11, 3);
+const DAYS = Math.round((END - START) / 864e5) + 1;
+const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const nice = d => d.toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric"});
+const dayN = s => Math.round((new Date(s + "T00:00:00") - START) / 864e5);
+
+Promise.all([fetch("data/commits.json").then(r => r.json()), fetch("data/projects.json").then(r => r.json())])
+.then(([commits, projects]) => {
+  // which page project a repo belongs to
+  const repoName = {};
+  projects.forEach(p => (p.repos || []).forEach(r => repoName[r] = p.name));
+  const byDay = {};          // iso -> {project: n}
+  let total = 0;
+  for (const [repo, days] of Object.entries(commits)) {
+    const name = repoName[repo];
+    if (!name) continue;
+    for (const [d, n] of Object.entries(days)) {
+      (byDay[d] = byDay[d] || {})[name] = (byDay[d][name] || 0) + n;
+      total += n;
+    }
+  }
+  const dayTotal = d => Object.values(byDay[d] || {}).reduce((a, b) => a + b, 0);
+  let busiest = null;
+  Object.keys(byDay).forEach(d => { if (!busiest || dayTotal(d) > dayTotal(busiest)) busiest = d; });
+  const active = Object.keys(byDay).length;
+  const nproj = projects.filter(p => p.name).length;
+
+  // stats
+  const st = [[nproj, "projects"], [total.toLocaleString(), "commits"], [active + " / " + DAYS, "days with commits"],
+              [dayTotal(busiest), "commits on " + nice(new Date(busiest + "T00:00:00")).replace(",", "")]];
+  document.getElementById("stats").innerHTML = st.map(([b, s]) => `<div class="stat"><b>${b}</b><small>${s}</small></div>`).join("");
+
+  // calendar
+  const cal = document.getElementById("cal");
+  ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach(w => cal.insertAdjacentHTML("beforeend", `<div class="dow">${w}</div>`));
+  for (let i = 0; i < START.getDay(); i++) cal.insertAdjacentHTML("beforeend", `<div class="day out"></div>`);
+  const max = Math.max(...Object.keys(byDay).map(dayTotal));
+  const box = document.getElementById("daybox");
+  const showDay = (d, el) => {
+    document.querySelectorAll(".day.sel").forEach(x => x.classList.remove("sel"));
+    el.classList.add("sel");
+    const s = iso(d), list = Object.entries(byDay[s] || {}).sort((a, b) => b[1] - a[1]);
+    box.innerHTML = `<h3>${nice(d)}${s === iso(END) ? " (today)" : ""}</h3>` + (list.length
+      ? `<ul>${list.map(([p, n]) => `<li>${p}: <b>${n}</b> commit${n > 1 ? "s" : ""}</li>`).join("")}</ul>`
+      : `<ul><li>No commits. Planning, testing in the headset, or a day off.</li></ul>`);
+  };
+  for (let i = 0; i < DAYS; i++) {
+    const d = new Date(START); d.setDate(d.getDate() + i);
+    const n = dayTotal(iso(d)), lvl = n ? Math.min(4, 1 + Math.floor(3.999 * Math.sqrt(n / max))) : 0;
+    const el = document.createElement("div");
+    el.className = "day"; el.style.background = `var(--c${lvl})`; el.textContent = d.getDate();
+    el.title = `${nice(d)}: ${n} commits`;
+    el.addEventListener("click", () => showDay(d, el));
+    el.addEventListener("mouseenter", () => showDay(d, el));
+    cal.appendChild(el);
+    if (iso(d) === busiest) setTimeout(() => showDay(d, el), 0);
+  }
+
+  // timeline
+  const tl = document.getElementById("tl");
+  const pct = n => (n + 0.5) / DAYS * 100;
+  let ticks = "";
+  for (let i = 0; i < DAYS; i += 7) { const d = new Date(START); d.setDate(d.getDate() + i);
+    ticks += `<span style="left:${pct(i)}%">${d.toLocaleDateString("en-US", {month: "short", day: "numeric"})}</span>`; }
+  tl.innerHTML = `<div class="tl-axis"><div></div><div class="ticks">${ticks}</div></div>`;
+  const rows = projects.filter(p => p.name).map(p => {
+    const days = {};
+    Object.entries(byDay).forEach(([d, m]) => { if (m[p.name]) days[d] = m[p.name]; });
+    const ks = Object.keys(days).sort();
+    return {p, days, first: ks[0], last: ks[ks.length - 1]};
+  }).filter(r => r.first).sort((a, b) => a.first.localeCompare(b.first));
+  const dmax = Math.max(...rows.flatMap(r => Object.values(r.days)));
+  rows.forEach(r => {
+    const a = dayN(r.first), b = dayN(r.last);
+    const dots = Object.entries(r.days).map(([d, n]) => {
+      const s = 6 + 10 * Math.sqrt(n / dmax);
+      return `<i class="tl-dot" title="${r.p.name}, ${d}: ${n}" style="left:${pct(dayN(d))}%;width:${s}px;height:${s}px;margin-left:${-s / 2}px;top:${8 - s / 2}px"></i>`;
+    }).join("");
+    tl.insertAdjacentHTML("beforeend", `<div class="tl-row"><div class="nm">${r.p.name}</div><div class="tl-track">
+      <div class="tl-bar" style="left:${pct(a)}%;width:${Math.max(0.6, pct(b) - pct(a))}%"></div>${dots}</div></div>`);
+  });
+  tl.insertAdjacentHTML("beforeend", `<div class="tl-today" style="left:calc(170px + (100% - 170px) * ${pct(DAYS - 1) / 100})" title="today"></div>`);
+
+  // projects
+  const G = document.getElementById("groups");
+  let grid = null;
+  projects.forEach(p => {
+    if (p.group) {
+      G.insertAdjacentHTML("beforeend", `<div class="group"><h3 class="g">${p.group}</h3><p class="gi">${p.intro}</p><div class="grid"></div></div>`);
+      grid = G.lastElementChild.querySelector(".grid");
+      return;
+    }
+    const imgs = p.img || [];
+    const card = document.createElement("div");
+    card.className = "card" + (imgs.length ? "" : " nomedia");
+    const n = Object.values(byDay).reduce((a, m) => a + (m[p.name] || 0), 0);
+    card.innerHTML = `<div class="media">${imgs.length ? `<img loading="lazy" src="media/${imgs[0]}" alt="${p.name}">` : ""}
+        ${imgs.length > 1 ? `<div class="dots">${imgs.map((_, i) => `<button aria-label="picture ${i + 1}" class="${i ? "" : "on"}"></button>`).join("")}</div>` : ""}</div>
+      <div class="body"><h4>${p.name}</h4><div class="when">${p.when}${n ? ` · ${n} commit${n > 1 ? "s" : ""}` : ""}</div>
+      <p>${p.blurb}</p>
+      <div class="foot">${(p.tags || []).map(t => `<span class="tag">${t}</span>`).join("")}${p.link ? `<a href="${p.link}">visit ↗</a>` : ""}</div></div>`;
+    const img = card.querySelector("img");
+    card.querySelectorAll(".dots button").forEach((b, i) => b.addEventListener("click", e => {
+      e.stopPropagation(); img.src = "media/" + imgs[i];
+      card.querySelectorAll(".dots button").forEach((x, j) => x.classList.toggle("on", i === j));
+    }));
+    if (img) img.addEventListener("click", () => { lb.querySelector("img").src = img.src; lb.classList.add("on"); });
+    grid.appendChild(card);
+  });
+});
+const lb = document.getElementById("lb");
+lb.addEventListener("click", () => lb.classList.remove("on"));
+document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
+</script>
+</body>
+</html>
