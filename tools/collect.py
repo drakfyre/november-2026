@@ -8,7 +8,11 @@ import json, os, subprocess, collections
 ROOT = os.path.expanduser("~/ClaudeProjects")
 ME = subprocess.run(["git", "config", "--global", "user.email"], capture_output=True, text=True).stdout.strip()
 SINCE, UNTIL = "2026-11-01", "2026-12-04"
-SKIP = {"november-2026", "apk-backups-2026-12-01", "memory-sky", "BattleBrian"}
+SKIP = {"november-2026", "apk-backups-2026-12-01", "memory-sky"}
+# more repos to leave out, one per line, in an untracked file (kept off the public repo)
+_sk = os.path.join(os.path.dirname(__file__), "skip.local")
+if os.path.exists(_sk):
+    SKIP |= {l.strip() for l in open(_sk) if l.strip()}
 out = {}
 for d in sorted(os.listdir(ROOT)):
     p = os.path.join(ROOT, d)
